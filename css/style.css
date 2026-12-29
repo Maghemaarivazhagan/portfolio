@@ -112,11 +112,6 @@ figure.dealt:hover,figure.dealt:focus-within,figure.dealt.active{transform:trans
 .typing{position:absolute;left:0;display:flex;gap:5px;padding:18px 20px;border-radius:24px 24px 24px 4px;background:var(--card);opacity:0}
 .typing i{width:8px;height:8px;border-radius:50%;background:var(--wine);animation:dot .6s infinite alternate}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes dot{to{transform:translateY(-5px)}}
-/* loader */
-.loader{display:none}
-.loading .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--wine);animation:bail 0s 3s forwards}
-.loader svg{width:180px;fill:var(--acid)}
-@keyframes bail{to{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){header,header a,figure.dealt{transition:none}}
 
 /* wider page */

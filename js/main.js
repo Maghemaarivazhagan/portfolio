@@ -20,9 +20,7 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const loader = document.querySelector('.loader');
-  const done = () => root.classList.remove('loading');
-  if (reduce || !window.gsap || !window.ScrollTrigger) return done();
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   root.classList.add('motion');
 
@@ -58,15 +56,7 @@
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   }));
 
-  // Loader, first visit only
-  if (loader && root.classList.contains('loading') && performance.now() < 2800) {
-    loader.style.animation = 'none';
-    try { localStorage.setItem('bloomed', '1'); } catch (e) {}
-    gsap.timeline({ onComplete: () => { done(); hero.play(); } })
-      .from('.loader ellipse', { scale: 0, svgOrigin: '0 0', stagger: .05, duration: .4, ease: 'back.out(2)' })
-      .from('.loader circle', { scale: 0, svgOrigin: '0 0', duration: .3 }, .5)
-      .to(loader, { opacity: 0, duration: .35 }, '+=.15');
-  } else { done(); hero.play(); }
+  hero.play();
 
   // About: words grouped by the line they sit on
   const words = split(document.querySelector('#about .list>p'));
